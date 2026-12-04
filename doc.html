@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>doc.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="element-5-documentation">Element 5 Documentation</h1>
+<p>To start in element 5 you are able to switch between scene 1 and 2 via a button</p>
+<p>Along the lines of this code extract</p>
+<pre class="hljs"><code><div> <span class="hljs-keyword">let</span> button = <span class="hljs-variable constant_">GUI</span>.<span class="hljs-property">Button</span>.<span class="hljs-title class_">CreateSimpleButton</span>(name, note);
+  button.<span class="hljs-property">left</span> = x;
+  button.<span class="hljs-property">top</span> = y;
+  button.<span class="hljs-property">width</span> = <span class="hljs-string">&quot;80px&quot;</span>;
+  button.<span class="hljs-property">height</span> = <span class="hljs-string">&quot;30px&quot;</span>;
+  button.<span class="hljs-property">color</span> = <span class="hljs-string">&quot;white&quot;</span>;
+  button.<span class="hljs-property">cornerRadius</span> = <span class="hljs-number">20</span>;
+  button.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;purple&quot;</span>;
+</div></code></pre>
+<h2 id="let-us-go-through-the-scenes-together-let-us-start-with-scene-1-and-what-is-in-it">Let us go through the scenes together. Let us start with scene 1 and what is in it?</h2>
+<p>In scene 1 you can see simple movement of a square and bobbing of a sphere. You are also able to see the shadows in the scene with the complimentary hemispheric light above and bunch other lights coupled with it</p>
+<p>Here is a code extract for the lights.</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">function</span> <span class="hljs-title function_">createHemisphericLight</span>(<span class="hljs-params"><span class="hljs-attr">scene</span>: <span class="hljs-title class_">Scene</span></span>) {
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">light</span>: <span class="hljs-title class_">HemisphericLight</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HemisphericLight</span>(
+    <span class="hljs-string">&quot;light&quot;</span>,
+    <span class="hljs-keyword">new</span> <span class="hljs-title class_">Vector3</span>(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>),
+    scene,
+  );
+  light.<span class="hljs-property">intensity</span> = <span class="hljs-number">0.3</span>;
+  light.<span class="hljs-property">diffuse</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Color3</span>(<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>);
+  light.<span class="hljs-property">specular</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Color3</span>(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>);
+  light.<span class="hljs-property">groundColor</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Color3</span>(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>);
+  <span class="hljs-keyword">return</span> light;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">createDirectionalLight</span>(<span class="hljs-params"><span class="hljs-attr">scene</span>: <span class="hljs-title class_">Scene</span></span>) {
+  <span class="hljs-keyword">const</span> light = <span class="hljs-keyword">new</span> <span class="hljs-title class_">DirectionalLight</span>(<span class="hljs-string">&quot;light&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">Vector3</span>(<span class="hljs-number">0.5</span>, -<span class="hljs-number">0.5</span>, <span class="hljs-number">0.2</span>), scene);
+  light.<span class="hljs-property">position</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Vector3</span>(<span class="hljs-number">20</span>, <span class="hljs-number">40</span>, <span class="hljs-number">10</span>);
+  light.<span class="hljs-property">intensity</span> = <span class="hljs-number">0.7</span>;
+  light.<span class="hljs-property">diffuse</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Color3</span>(<span class="hljs-number">0.6</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>);
+  light.<span class="hljs-property">specular</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Color3</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.3</span>);
+  <span class="hljs-keyword">return</span> light;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">createPointLight</span>(<span class="hljs-params"><span class="hljs-attr">scene</span>: <span class="hljs-title class_">Scene</span> </span>){
+    <span class="hljs-keyword">const</span> light = <span class="hljs-keyword">new</span> <span class="hljs-title class_">PointLight</span>(<span class="hljs-string">&quot;light&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">Vector3</span>(-<span class="hljs-number">2.5</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.5</span>),scene);
+    light.<span class="hljs-property">intensity</span> = <span class="hljs-number">0.5</span>;
+    light.<span class="hljs-property">diffuse</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Color3</span>(<span class="hljs-number">0.5</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
+    light.<span class="hljs-property">specular</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Color3</span>(<span class="hljs-number">0.8</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
+    <span class="hljs-keyword">return</span> light;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">createSpotLight</span>(<span class="hljs-params"><span class="hljs-attr">scene</span>: <span class="hljs-title class_">Scene</span> </span>){
+    <span class="hljs-keyword">const</span> light = <span class="hljs-keyword">new</span> <span class="hljs-title class_">SpotLight</span>(<span class="hljs-string">&quot;light&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">Vector3</span>(<span class="hljs-number">2</span>, <span class="hljs-number">1</span>, -<span class="hljs-number">3</span>), 
+        <span class="hljs-keyword">new</span> <span class="hljs-title class_">Vector3</span>(<span class="hljs-number">0</span>, -<span class="hljs-number">2</span>, <span class="hljs-number">3</span>), <span class="hljs-title class_">Math</span>.<span class="hljs-property">PI</span> / <span class="hljs-number">3</span>, <span class="hljs-number">20</span>, scene);
+    light.<span class="hljs-property">intensity</span> = <span class="hljs-number">1.0</span>;
+    light.<span class="hljs-property">diffuse</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Color3</span>(<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>);
+    light.<span class="hljs-property">specular</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Color3</span>(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>);
+    <span class="hljs-keyword">return</span> light;
+}
+</div></code></pre>
+<p>All these functions place the light objects in the scene with specific parameters like how bright the light and where its positioned</p>
+<p>This code extract is what makes the shadows work with the lights</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">function</span> <span class="hljs-title function_">createShadows</span>(<span class="hljs-params"><span class="hljs-attr">light</span>: <span class="hljs-title class_">DirectionalLight</span>, <span class="hljs-attr">sphere</span>: <span class="hljs-title class_">Mesh</span> ,<span class="hljs-attr">box</span>: <span class="hljs-title class_">Mesh</span></span>){
+    <span class="hljs-keyword">const</span> shadower = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ShadowGenerator</span>(<span class="hljs-number">1024</span>, light);
+    <span class="hljs-keyword">const</span> sm : <span class="hljs-built_in">any</span> = shadower.<span class="hljs-title function_">getShadowMap</span>();
+    sm.<span class="hljs-property">renderList</span>.<span class="hljs-title function_">push</span>(sphere, box);
+
+    shadower.<span class="hljs-title function_">setDarkness</span>(<span class="hljs-number">0.2</span>);
+    shadower.<span class="hljs-property">useBlurExponentialShadowMap</span> = <span class="hljs-literal">true</span>;
+    shadower.<span class="hljs-property">blurScale</span> = <span class="hljs-number">4</span>;
+    shadower.<span class="hljs-property">blurBoxOffset</span> = <span class="hljs-number">1</span>;
+    shadower.<span class="hljs-property">useKernelBlur</span> = <span class="hljs-literal">true</span>;
+    shadower.<span class="hljs-property">blurKernel</span> = <span class="hljs-number">64</span>;
+    shadower.<span class="hljs-property">bias</span> = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">return</span> shadower;
+}
+</div></code></pre>
+<h2 id="let-us-continue-with-scene-1-and-let-us-talk-more-about-the-process-of-how-the-movement-works">Let us continue with scene 1 and let us talk more about the process of how the movement works</h2>
+<p>The movement as it is now is pretty simple the functions consistently change the position of the shapes in a loop of sorts</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span>  <span class="hljs-keyword">function</span> <span class="hljs-title function_">createRunScene</span>(<span class="hljs-params"><span class="hljs-attr">runScene</span>: <span class="hljs-title class_">SceneData</span></span>) {
+  runScene.<span class="hljs-property">scene</span>.<span class="hljs-property">onAfterRenderObservable</span>.<span class="hljs-title function_">add</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-comment">// rotate box</span>
+    <span class="hljs-keyword">const</span> <span class="hljs-attr">axis</span>: <span class="hljs-title class_">Vector3</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Vector3</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>).<span class="hljs-title function_">normalize</span>();
+    <span class="hljs-keyword">const</span> <span class="hljs-attr">quat</span>: <span class="hljs-title class_">Quaternion</span> = <span class="hljs-title class_">Quaternion</span>.<span class="hljs-title class_">RotationAxis</span>(
+      axis,
+      boxAngle * <span class="hljs-number">2</span> * <span class="hljs-title class_">Math</span>.<span class="hljs-property">PI</span>
+    );
+    runScene.<span class="hljs-property">box</span>!.<span class="hljs-property">rotationQuaternion</span> = quat;
+    boxAngle += boxSpeed;
+    boxAngle %= <span class="hljs-number">1</span>;
+
+            <span class="hljs-comment">// vertical oscilation of meshes</span>
+    runScene.<span class="hljs-property">box</span>!.<span class="hljs-property">position</span>.<span class="hljs-property">y</span> =
+      boxPositionY + verticalRangeY * <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sin</span>(verticalAngle * <span class="hljs-number">2</span> * <span class="hljs-title class_">Math</span>.<span class="hljs-property">PI</span>);
+    runScene.<span class="hljs-property">sphere</span>!.<span class="hljs-property">position</span>.<span class="hljs-property">y</span> =
+      spherePositionY - verticalRangeY * <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sin</span>(verticalAngle * <span class="hljs-number">2</span> * <span class="hljs-title class_">Math</span>.<span class="hljs-property">PI</span>);
+    verticalAngle += verticalSpeed;
+    verticalAngle %= <span class="hljs-number">1</span>;
+  });
+}
+</div></code></pre>
+<p>It uses PI and sin as a multiplicative for a nice smooth motion</p>
+<h2 id="now-let-us-move-on-to-the-next-scene-which-would-be-scene-2">Now let us move on to the next scene which would be scene 2</h2>
+<p>You may have seen this scene already as it does strike a resemblance to the player05 aka element 4 scene, and you would be right it is the same scene.
+it is showing how the GUI works in BabylonJS and how physics and collisions work as well with the character movement.</p>
+<p>let us start with the character movement here is a small excerpt of code</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// Keyboard input handler</span>
+  scene.<span class="hljs-property">onKeyboardObservable</span>.<span class="hljs-title function_">add</span>(<span class="hljs-function">(<span class="hljs-params">kbInfo</span>) =&gt;</span> {
+    <span class="hljs-keyword">const</span> key = kbInfo.<span class="hljs-property">event</span>.<span class="hljs-property">key</span>;
+    
+    <span class="hljs-keyword">switch</span> (kbInfo.<span class="hljs-property">type</span>) {
+      <span class="hljs-keyword">case</span> <span class="hljs-title class_">KeyboardEventTypes</span>.<span class="hljs-property">KEYDOWN</span>:
+        <span class="hljs-keyword">if</span> (key === <span class="hljs-string">&quot;w&quot;</span> || key === <span class="hljs-string">&quot;ArrowUp&quot;</span>) {
+          keyInput.<span class="hljs-property">z</span> = <span class="hljs-number">1</span>;
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (key === <span class="hljs-string">&quot;s&quot;</span> || key === <span class="hljs-string">&quot;ArrowDown&quot;</span>) {
+          keyInput.<span class="hljs-property">z</span> = -<span class="hljs-number">1</span>;
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (key === <span class="hljs-string">&quot;a&quot;</span> || key === <span class="hljs-string">&quot;ArrowLeft&quot;</span>) {
+          keyInput.<span class="hljs-property">x</span> = -<span class="hljs-number">1</span>;
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (key === <span class="hljs-string">&quot;d&quot;</span> || key === <span class="hljs-string">&quot;ArrowRight&quot;</span>) {
+          keyInput.<span class="hljs-property">x</span> = <span class="hljs-number">1</span>;
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (key === <span class="hljs-string">&quot; &quot;</span>) {
+          wantJump = <span class="hljs-literal">true</span>;
+        }
+        <span class="hljs-keyword">break</span>;
+
+      <span class="hljs-keyword">case</span> <span class="hljs-title class_">KeyboardEventTypes</span>.<span class="hljs-property">KEYUP</span>:
+        <span class="hljs-keyword">if</span> (key === <span class="hljs-string">&quot;w&quot;</span> || key === <span class="hljs-string">&quot;s&quot;</span> || key === <span class="hljs-string">&quot;ArrowUp&quot;</span> || key === <span class="hljs-string">&quot;ArrowDown&quot;</span>) {
+          keyInput.<span class="hljs-property">z</span> = <span class="hljs-number">0</span>;
+        }
+        <span class="hljs-keyword">if</span> (key === <span class="hljs-string">&quot;a&quot;</span> || key === <span class="hljs-string">&quot;d&quot;</span> || key === <span class="hljs-string">&quot;ArrowLeft&quot;</span> || key === <span class="hljs-string">&quot;ArrowRight&quot;</span>) {
+          keyInput.<span class="hljs-property">x</span> = <span class="hljs-number">0</span>;
+        }
+        <span class="hljs-keyword">if</span> (key === <span class="hljs-string">&quot; &quot;</span>) {
+          wantJump = <span class="hljs-literal">false</span>;
+        }
+        <span class="hljs-keyword">break</span>;
+    }
+  });
+</div></code></pre>
+<p>it allows for the player to click the keyboard keybinds to be able to move the character.</p>
+<h2 id="collisions-and-how-do-they-work">Collisions and how do they work?</h2>
+<p>Let us move onto the collisions with the character controller it has built in collisions so you are able to bump and jump into the boxes, you are able to also bump into the trees as they have set up collisions too.</p>
+<p>Here is a code extract that shows that off in action</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">SceneData</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./interfaces&quot;</span>;
+<span class="hljs-keyword">import</span> { setText } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./gui&quot;</span>;
+
+<span class="hljs-comment">// Collision callback function</span>
+<span class="hljs-keyword">const</span> collideCB = (<span class="hljs-attr">collision</span>: {
+  <span class="hljs-attr">collider</span>: { <span class="hljs-attr">transformNode</span>: { <span class="hljs-attr">name</span>: <span class="hljs-built_in">any</span> } };
+  <span class="hljs-attr">collidedAgainst</span>: { <span class="hljs-attr">transformNode</span>: { <span class="hljs-attr">name</span>: <span class="hljs-built_in">any</span> } };
+  <span class="hljs-attr">point</span>: <span class="hljs-built_in">any</span>;
+  <span class="hljs-attr">distance</span>: <span class="hljs-built_in">any</span>;
+  <span class="hljs-attr">impulse</span>: <span class="hljs-built_in">any</span>;
+  <span class="hljs-attr">normal</span>: <span class="hljs-built_in">any</span>;
+}): <span class="hljs-function"><span class="hljs-params">void</span> =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(
+    <span class="hljs-string">&quot;collideCB&quot;</span>,
+    collision.<span class="hljs-property">collider</span>.<span class="hljs-property">transformNode</span>.<span class="hljs-property">name</span>,
+    collision.<span class="hljs-property">collidedAgainst</span>.<span class="hljs-property">transformNode</span>.<span class="hljs-property">name</span>,
+  );
+};
+
+<span class="hljs-keyword">const</span> collideCB1 = (<span class="hljs-attr">collision</span>: {
+  <span class="hljs-attr">collider</span>: { <span class="hljs-attr">transformNode</span>: { <span class="hljs-attr">name</span>: <span class="hljs-built_in">any</span> } };
+  <span class="hljs-attr">collidedAgainst</span>: { <span class="hljs-attr">transformNode</span>: { <span class="hljs-attr">name</span>: <span class="hljs-built_in">any</span> } };
+  <span class="hljs-attr">point</span>: <span class="hljs-built_in">any</span>;
+  <span class="hljs-attr">distance</span>: <span class="hljs-built_in">any</span>;
+  <span class="hljs-attr">impulse</span>: <span class="hljs-built_in">any</span>;
+  <span class="hljs-attr">normal</span>: <span class="hljs-built_in">any</span>;
+}): <span class="hljs-function"><span class="hljs-params">void</span> =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(
+    <span class="hljs-string">&quot;collideCB1&quot;</span>,
+    collision.<span class="hljs-property">collider</span>.<span class="hljs-property">transformNode</span>.<span class="hljs-property">name</span>,
+    collision.<span class="hljs-property">collidedAgainst</span>.<span class="hljs-property">transformNode</span>.<span class="hljs-property">name</span>,
+  );
+  <span class="hljs-title function_">setText</span>(collision.<span class="hljs-property">collider</span>.<span class="hljs-property">transformNode</span>.<span class="hljs-property">name</span>, <span class="hljs-number">1</span>);
+  <span class="hljs-title function_">setText</span>(collision.<span class="hljs-property">collidedAgainst</span>.<span class="hljs-property">transformNode</span>.<span class="hljs-property">name</span>, <span class="hljs-number">2</span>);
+  <span class="hljs-title function_">setText</span>(collision.<span class="hljs-property">point</span>.<span class="hljs-property">x</span>.<span class="hljs-title function_">toFixed</span>(<span class="hljs-number">2</span>), <span class="hljs-number">3</span>);
+  <span class="hljs-title function_">setText</span>(collision.<span class="hljs-property">point</span>.<span class="hljs-property">z</span>.<span class="hljs-title function_">toFixed</span>(<span class="hljs-number">2</span>), <span class="hljs-number">4</span>);
+};
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">setupCollisions</span>(<span class="hljs-params"><span class="hljs-attr">sceneData</span>: <span class="hljs-title class_">SceneData</span></span>): <span class="hljs-built_in">void</span> {
+  <span class="hljs-comment">// Collision filter groups</span>
+  <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">FILTER_GROUP_GROUND</span> = <span class="hljs-number">1</span>;
+  <span class="hljs-comment">//const FILTER_GROUP_PLATFORM = 2; // unused in this example</span>
+  <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">FILTER_GROUP_CUBE</span> = <span class="hljs-number">3</span>;
+  <span class="hljs-comment">//const FILTER_GROUP_OBSTACLE = 4; // unused in this example</span>
+  <span class="hljs-comment">//const FILTER_GROUP_PLAYER = 5; // unused in this example</span>
+
+  <span class="hljs-comment">// Apply masks and collisions to physics agggregates</span>
+  <span class="hljs-keyword">if</span> (sceneData.<span class="hljs-property">ground</span>) {
+    sceneData.<span class="hljs-property">ground</span>.<span class="hljs-property">shape</span>.<span class="hljs-property">filterMembershipMask</span> = <span class="hljs-variable constant_">FILTER_GROUP_GROUND</span>;
+    sceneData.<span class="hljs-property">ground</span>.<span class="hljs-property">shape</span>.<span class="hljs-property">filterCollideMask</span> =
+      <span class="hljs-variable constant_">FILTER_GROUP_CUBE</span> | <span class="hljs-variable constant_">FILTER_GROUP_GROUND</span>;
+    sceneData.<span class="hljs-property">ground</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">getCollisionObservable</span>().<span class="hljs-title function_">add</span>(collideCB1);
+  }
+
+  <span class="hljs-keyword">if</span> (sceneData.<span class="hljs-property">box1</span>) {
+    sceneData.<span class="hljs-property">box1</span>.<span class="hljs-property">shape</span>.<span class="hljs-property">filterMembershipMask</span> = <span class="hljs-variable constant_">FILTER_GROUP_CUBE</span>;
+    sceneData.<span class="hljs-property">box1</span>.<span class="hljs-property">shape</span>.<span class="hljs-property">filterCollideMask</span> =
+      <span class="hljs-variable constant_">FILTER_GROUP_CUBE</span> | <span class="hljs-variable constant_">FILTER_GROUP_GROUND</span>;
+    sceneData.<span class="hljs-property">box1</span>.<span class="hljs-property">body</span>?.<span class="hljs-title function_">getEventMask</span>();
+    sceneData.<span class="hljs-property">box1</span>.<span class="hljs-property">body</span>?.<span class="hljs-title function_">getCollisionObservable</span>().<span class="hljs-title function_">add</span>(collideCB);
+  }
+
+  <span class="hljs-keyword">if</span> (sceneData.<span class="hljs-property">box2</span>) {
+    sceneData.<span class="hljs-property">box2</span>.<span class="hljs-property">shape</span>.<span class="hljs-property">filterMembershipMask</span> = <span class="hljs-variable constant_">FILTER_GROUP_CUBE</span>;
+    sceneData.<span class="hljs-property">box2</span>.<span class="hljs-property">shape</span>.<span class="hljs-property">filterCollideMask</span> =
+      <span class="hljs-variable constant_">FILTER_GROUP_CUBE</span> | <span class="hljs-variable constant_">FILTER_GROUP_GROUND</span>;
+    sceneData.<span class="hljs-property">box2</span>.<span class="hljs-property">body</span>?.<span class="hljs-title function_">getEventMask</span>();
+    sceneData.<span class="hljs-property">box2</span>.<span class="hljs-property">body</span>?.<span class="hljs-title function_">getCollisionObservable</span>().<span class="hljs-title function_">add</span>(collideCB);
+  }
+}
+</div></code></pre>
+<h2 id="for-our-next-trick-gui">For our next trick... GUI!</h2>
+<p>In this part of the scene explanation we will talk about the GUI, with the GUI it has transparent boxes that are green in colour with a live transmission of where the box position is
+It has many other features like a small button that changes text when you click it.</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">gui</span>(<span class="hljs-params"><span class="hljs-attr">sceneData</span>: <span class="hljs-title class_">SceneData</span></span>): <span class="hljs-built_in">void</span> {
+  <span class="hljs-comment">// add a button</span>
+  <span class="hljs-comment">//https://doc.babylonjs.com/typedoc/modules/BABYLON.GUI  // GUI API</span>
+  <span class="hljs-keyword">const</span> scene = sceneData.<span class="hljs-property">scene</span>;
+  <span class="hljs-keyword">let</span> <span class="hljs-attr">advancedTexture</span>: <span class="hljs-title class_">AdvancedDynamicTexture</span> =
+    <span class="hljs-title class_">AdvancedDynamicTexture</span>.<span class="hljs-title class_">CreateFullscreenUI</span>(<span class="hljs-string">&quot;myUI&quot;</span>, <span class="hljs-literal">true</span>, scene);
+  <span class="hljs-keyword">let</span> <span class="hljs-attr">button1</span>: <span class="hljs-title class_">Button</span> = <span class="hljs-title function_">createSceneButton</span>(
+    <span class="hljs-string">&quot;button1&quot;</span>,
+    <span class="hljs-string">&quot;Click Me!&quot;</span>,
+    <span class="hljs-string">&quot;0px&quot;</span>,
+    <span class="hljs-string">&quot;0px&quot;</span>,
+  );
+
+  <span class="hljs-comment">//add text block</span>
+  heading1 = <span class="hljs-title function_">createTextBlock</span>(<span class="hljs-string">&quot;heading1&quot;</span>, <span class="hljs-string">&quot;Hello World&quot;</span>, <span class="hljs-string">&quot;1px&quot;</span>, <span class="hljs-string">&quot;1px&quot;</span>);
+  text1 = <span class="hljs-title function_">createTextBlock</span>(<span class="hljs-string">&quot;text1&quot;</span>, <span class="hljs-string">&quot;Debug&quot;</span>, <span class="hljs-string">&quot;1px&quot;</span>, <span class="hljs-string">&quot;1px&quot;</span>);
+  text2 = <span class="hljs-title function_">createTextBlock</span>(<span class="hljs-string">&quot;text2&quot;</span>, <span class="hljs-string">&quot;Debug&quot;</span>, <span class="hljs-string">&quot;1px&quot;</span>, <span class="hljs-string">&quot;1px&quot;</span>);
+  text3 = <span class="hljs-title function_">createTextBlock</span>(<span class="hljs-string">&quot;text3&quot;</span>, <span class="hljs-string">&quot;Debug&quot;</span>, <span class="hljs-string">&quot;1px&quot;</span>, <span class="hljs-string">&quot;1px&quot;</span>);
+  text4 = <span class="hljs-title function_">createTextBlock</span>(<span class="hljs-string">&quot;text4&quot;</span>, <span class="hljs-string">&quot;Debug&quot;</span>, <span class="hljs-string">&quot;1px&quot;</span>, <span class="hljs-string">&quot;1px&quot;</span>);
+
+
+  <span class="hljs-comment">//https://doc.babylonjs.com/features/featuresDeepDive/gui/gui#grid</span>
+  <span class="hljs-comment">// Create a grid, Pointer will then only apply to the grid and not the whole screen.</span>
+
+  <span class="hljs-keyword">const</span> grid = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Grid</span>();
+  grid.<span class="hljs-title function_">addColumnDefinition</span>(<span class="hljs-number">100</span>, <span class="hljs-literal">true</span>);
+  grid.<span class="hljs-title function_">addColumnDefinition</span>(<span class="hljs-number">0.25</span>);
+  grid.<span class="hljs-title function_">addColumnDefinition</span>(<span class="hljs-number">0.25</span>);
+  grid.<span class="hljs-title function_">addColumnDefinition</span>(<span class="hljs-number">0.25</span>);
+  grid.<span class="hljs-title function_">addColumnDefinition</span>(<span class="hljs-number">0.25</span>);
+  grid.<span class="hljs-title function_">addColumnDefinition</span>(<span class="hljs-number">100</span>, <span class="hljs-literal">true</span>);
+  grid.<span class="hljs-title function_">addRowDefinition</span>(<span class="hljs-number">50</span>, <span class="hljs-literal">true</span>);
+  grid.<span class="hljs-title function_">addRowDefinition</span>(<span class="hljs-number">50</span>, <span class="hljs-literal">true</span>);
+
+  <span class="hljs-comment">// This rect will be on first row and second column</span>
+  <span class="hljs-keyword">const</span> rect1 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rectangle</span>();
+  rect1.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;#76d56e88&quot;</span>; <span class="hljs-comment">//rgba</span>
+  rect1.<span class="hljs-property">thickness</span> = <span class="hljs-number">0</span>;
+  rect1.<span class="hljs-title function_">addControl</span>(heading1); <span class="hljs-comment">// rect is a container which can contain other controls</span>
+  <span class="hljs-keyword">const</span> rect2 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rectangle</span>();
+  rect2.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;#60955b88&quot;</span>;
+  rect2.<span class="hljs-property">thickness</span> = <span class="hljs-number">0</span>;
+  rect2.<span class="hljs-title function_">addControl</span>(button1);
+  <span class="hljs-keyword">const</span> rect3 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rectangle</span>();
+  rect3.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;#76d56e88&quot;</span>;
+  rect3.<span class="hljs-property">thickness</span> = <span class="hljs-number">0</span>;
+  <span class="hljs-comment">//empty rect</span>
+  <span class="hljs-keyword">const</span> rect4 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rectangle</span>();
+  rect4.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;#60955b88&quot;</span>;
+  rect4.<span class="hljs-property">thickness</span> = <span class="hljs-number">0</span>;
+  <span class="hljs-comment">//empty rect</span>
+  <span class="hljs-keyword">const</span> rect5 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rectangle</span>();
+  rect5.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;#76d56e88&quot;</span>;
+  rect5.<span class="hljs-property">thickness</span> = <span class="hljs-number">0</span>;
+  rect5.<span class="hljs-title function_">addControl</span>(text1);
+  <span class="hljs-keyword">const</span> rect6 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rectangle</span>();
+  rect6.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;#60955b88&quot;</span>;
+  rect6.<span class="hljs-property">thickness</span> = <span class="hljs-number">0</span>;
+  rect6.<span class="hljs-title function_">addControl</span>(text2);
+  <span class="hljs-keyword">const</span> rect7 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rectangle</span>();
+  rect7.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;#76d56e88&quot;</span>;
+  rect7.<span class="hljs-property">thickness</span> = <span class="hljs-number">0</span>;
+  rect7.<span class="hljs-title function_">addControl</span>(text3);
+  <span class="hljs-keyword">const</span> rect8 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rectangle</span>();
+  rect8.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;#60955b88&quot;</span>;
+  rect8.<span class="hljs-property">thickness</span> = <span class="hljs-number">0</span>;
+  rect8.<span class="hljs-title function_">addControl</span>(text4);
+
+  grid.<span class="hljs-title function_">addControl</span>(rect1, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>);
+  grid.<span class="hljs-title function_">addControl</span>(rect2, <span class="hljs-number">0</span>, <span class="hljs-number">2</span>);
+  grid.<span class="hljs-title function_">addControl</span>(rect3, <span class="hljs-number">0</span>, <span class="hljs-number">3</span>);
+  grid.<span class="hljs-title function_">addControl</span>(rect4, <span class="hljs-number">0</span>, <span class="hljs-number">4</span>);
+  grid.<span class="hljs-title function_">addControl</span>(rect5, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
+  grid.<span class="hljs-title function_">addControl</span>(rect6, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>);
+  grid.<span class="hljs-title function_">addControl</span>(rect7, <span class="hljs-number">1</span>, <span class="hljs-number">3</span>);
+  grid.<span class="hljs-title function_">addControl</span>(rect8, <span class="hljs-number">1</span>, <span class="hljs-number">4</span>);
+
+  advancedTexture.<span class="hljs-title function_">addControl</span>(grid);
+
+scene.<span class="hljs-title function_">registerBeforeRender</span>(<span class="hljs-function">() =&gt;</span> {});
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">setText</span>(<span class="hljs-params"><span class="hljs-attr">newtext</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">index</span>: <span class="hljs-built_in">number</span></span>) {
+  <span class="hljs-keyword">switch</span> (index) {
+    <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:
+      text1.<span class="hljs-property">text</span> = newtext;
+      <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:
+      text2.<span class="hljs-property">text</span> = newtext;
+      <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">3</span>:
+      text3.<span class="hljs-property">text</span> = newtext;
+      <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">4</span>:
+      text4.<span class="hljs-property">text</span> = newtext;
+      <span class="hljs-keyword">break</span>;
+
+    <span class="hljs-attr">default</span>:
+    <span class="hljs-comment">// code block</span>
+  }
+}
+</div></code></pre>
+<h2 id="in-conclusion">In conclusion</h2>
+<p>In conclusion the scene includes two scenes you can switch between a simple movement of shapes and lights and collisions with GUI thanks for reading this explanation of Element 5.</p>
+
+</body>
+</html>
